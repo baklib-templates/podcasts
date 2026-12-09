@@ -62,7 +62,7 @@
     {% weixin_share_tag app_id: site.settings.weixin_app_id, app_secret: site.settings.weixin_app_secret, debug: site.settings.weixin_debug, enabled: site.settings.weixin_enabled %}
 
   </head>
-  <body id="js--body" class="flex h-dvh overflow-hidden bg-base-200 text-base-content">
+  <body id="js--body" x-data class="flex h-dvh overflow-hidden bg-base-200 text-base-content">
     {% render 'v2/shell_sidebar' %}
 
     <div class="flex min-w-0 flex-1 flex-col">

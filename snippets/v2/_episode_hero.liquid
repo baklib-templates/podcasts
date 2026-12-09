@@ -22,7 +22,7 @@
       <div class="min-w-0 flex-1">
         {%- if published_at -%}
           <time datetime="{{ published_at | date: '%Y-%m-%d' }}" class="text-sm text-base-content/55">
-            {{ published_at | date: '%B %e, %Y' }}
+            {{ published_at | date: '%Y-%m-%d' }}
           </time>
         {%- endif -%}
         <h1 class="mt-2 text-2xl font-bold tracking-tight text-base-content sm:text-3xl">{{ episode_display_title }}</h1>

@@ -5,7 +5,7 @@
 
 {%- assign show = show_page -%}
 {%- assign default_poster = 'images/poster.png' | asset_url -%}
-{%- assign tile_cover = cover_url | default: site.settings.poster_image_url | default: default_poster -%}
+{%- assign tile_cover = cover_url | default: show.settings.cover_image_url | default: site.settings.poster_image_url | default: default_poster -%}
 {%- assign show_title = show.link_text | default: site.settings.podcast_title | default: site.name -%}
 
 <a

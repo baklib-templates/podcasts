@@ -15,7 +15,12 @@
   {%- capture ep_display_title -%}{{ ep_number }}: {{ ep_title }}{%- endcapture -%}
 {%- endif -%}
 {%- assign ep_published = ep.published_at | default: ep.created_at -%}
-{%- assign ep_audio_src = ep_audio_asset | default: ep_audio_url | default: '/assets/audio/demo.mp3' -%}
+{%- assign default_demo_audio = 'audio/demo.mp3' | asset_url -%}
+{%- assign resolved_audio_asset = nil -%}
+{%- if ep_audio_asset -%}
+  {%- assign resolved_audio_asset = ep_audio_asset.url[7200] | default: ep_audio_asset.url | default: ep_audio_asset -%}
+{%- endif -%}
+{%- assign ep_audio_src = resolved_audio_asset | default: ep_audio_url | default: default_demo_audio -%}
 {%- assign default_poster = 'images/poster.png' | asset_url -%}
 {%- assign card_cover = cover_url | default: ep.settings.thumb_image_url | default: site.settings.poster_image_url | default: default_poster -%}
 
@@ -31,7 +36,7 @@
   <div class="flex flex-1 flex-col gap-2 p-3">
     {%- if ep_published -%}
       <p class="text-xs text-base-content/55">
-        {{ 'podcast.v2.continue' | t }} · {{ ep_published | date: '%b %e' }}
+        {{ 'podcast.v2.continue' | t }} · {{ ep_published | date: '%m-%d' }}
       </p>
     {%- endif -%}
     <h3 class="text-sm font-bold leading-snug text-base-content">

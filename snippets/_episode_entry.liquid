@@ -12,7 +12,12 @@
 {%- endif -%}
 
 {%- assign published_at = episode.published_at | default: episode.created_at -%}
-{%- assign episode_audio_src = episode_audio_asset | default: episode_audio_url | default: '/assets/audio/demo.mp3' -%}
+{%- assign default_demo_audio = 'audio/demo.mp3' | asset_url -%}
+{%- assign resolved_audio_asset = nil -%}
+{%- if episode_audio_asset -%}
+  {%- assign resolved_audio_asset = episode_audio_asset.url[7200] | default: episode_audio_asset.url | default: episode_audio_asset -%}
+{%- endif -%}
+{%- assign episode_audio_src = resolved_audio_asset | default: episode_audio_url | default: default_demo_audio -%}
 
 <article aria-labelledby="episode-{{ episode.id }}-title" class="py-10 sm:py-12">
   <div class="mx-auto px-4 sm:px-6 md:max-w-4xl md:px-4 lg:px-8 xl:px-12">
@@ -36,7 +41,7 @@
 
       {%- if published_at -%}
         <time datetime="{{ published_at | date: '%Y-%m-%d' }}" class="order-first font-mono text-sm/7 text-slate-500">
-          {{ published_at | date: '%B %e, %Y' }}
+          {{ published_at | date: '%Y-%m-%d' }}
         </time>
       {%- endif -%}
 

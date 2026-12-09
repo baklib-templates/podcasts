@@ -4,7 +4,7 @@
     "theme_name": "podcasts",
     "theme_label": "t:schema.theme_label",
     "theme_description": "t:schema.theme_description",
-    "theme_version": "2.0.2",
+    "theme_version": "2.0.4",
     "theme_syntax_version": "v2",
     "theme_scope": "cms",
     "theme_author": "Baklib",
@@ -15,7 +15,7 @@
       "images/theme/${lang}/cover.png",
       "images/theme/${lang}/index_poster.png",
       "images/theme/${lang}/channel_poster.png",
-      "images/theme/${lang}/page.png"
+      "images/theme/${lang}/page_poster.png"
     ],
     "theme_languages": [
       {

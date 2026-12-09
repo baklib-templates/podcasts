@@ -34,7 +34,13 @@
         {%- endif -%}
         {%- if latest -%}
           {%- assign latest_title = latest.link_text | escape_once -%}
-          {%- assign latest_audio = latest.settings.audio_asset | default: latest.settings.audio_url | default: '/assets/audio/demo.mp3' -%}
+          {%- assign default_demo_audio = 'audio/demo.mp3' | asset_url -%}
+          {%- assign latest_audio_asset = latest.settings.audio_asset | presence -%}
+          {%- assign resolved_latest_asset = nil -%}
+          {%- if latest_audio_asset -%}
+            {%- assign resolved_latest_asset = latest_audio_asset.url[7200] | default: latest_audio_asset.url | default: latest_audio_asset -%}
+          {%- endif -%}
+          {%- assign latest_audio = resolved_latest_asset | default: latest.settings.audio_url | default: default_demo_audio -%}
           {%- assign latest_type = latest.settings.audio_type | default: '' | escape_once -%}
           <button
             type="button"
