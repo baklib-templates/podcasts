@@ -11,6 +11,7 @@ dump.rdb
 #忽略开发时产生的资源文件
 /dist/
 /node_modules/
+/data/**/.next/
 /yarn-error.log
 /yarn-debug.log
 /yarn-error.log
