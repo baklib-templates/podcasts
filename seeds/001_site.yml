@@ -1,5 +1,5 @@
 site:
-  language: 'en'
+  language: ""
   settings:
     podcast_title: "Their Side"
     podcast_tagline: "Conversations with the most tragically misunderstood people of our time."
